@@ -1,0 +1,19 @@
+# Profil local : base H2 persistante sur disque (aucun PostgreSQL requis).
+# Lancer avec : spring.profiles.active=demo,local
+# Clé factice : satisfait l'auto-config Spring AI (TTS/embeddings) sans appeler l'API si vous n'utilisez pas l'IA.
+spring:
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:dev-local-placeholder}
+  datasource:
+    url: jdbc:h2:file:./data/familytree;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.H2Dialect
+  h2:
+    console:
+      enabled: false

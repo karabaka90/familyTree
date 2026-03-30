@@ -1,0 +1,6 @@
+# Optional profile: spring-boot.run.profiles=noai (or SPRING_PROFILES_ACTIVE=noai)
+# Adjust the exclude class name to match your Spring AI JAR if startup fails without OPENAI_API_KEY.
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiChatAutoConfiguration
